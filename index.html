@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Путешествия по России — TravelDemo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background-color: #0f172a;
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .nav a:hover {
+      color: #38bdf8;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 56px 24px;
+      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+      border-radius: 16px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 24px;
+      color: #475569;
+    }
+
+    .btn, .btn-secondary {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .btn:active, .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .btn-secondary:hover {
+      background-color: #cbd5e1;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card svg {
+      width: 100%;
+      height: 170px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+
+    .card p {
+      color: #475569;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .about {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 14px;
+      margin-bottom: 40px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 28px 16px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 14px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal h3 {
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      color: #475569;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">TravelDemo</div>
+    <nav class="nav">
+      <a href="#directions">Направления</a>
+      <a href="#about">О проекте</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Откройте новые маршруты</h1>
+      <p>Однофайловый сайт с текстом, встроенной графикой, навигационным меню и интерактивными кнопками для проверки публикации на GitHub Pages.</p>
+      <button id="cta-btn" class="btn">Подобрать тур</button>
+    </section>
+
+    <h2 id="directions" class="section-title">Популярные направления</h2>
+    <section class="cards">
+      <article class="card">
+        <div>
+          <svg viewBox="0 0 400 220" xmlns="http://w3.org" role="img" aria-label="Горы Алтая">
+            <rect width="400" height="220" fill="#bae6fd"/>
+            <circle cx="320" cy="55" r="24" fill="#fde047"/>
+            <polygon points="0,220 110,75 230,220" fill="#475569"/>
+            <polygon points="110,75 82,112 102,106 115,118 135,107" fill="#ffffff"/>
+            <polygon points="140,220 265,60 400,220" fill="#334155"/>
+            <polygon points="265,60 232,102 254,96 270,110 295,98" fill="#ffffff"/>
+            <rect y="185" width="400" height="35" fill="#15803d"/>
+          </svg>
+          <h3>Горный Алтай</h3>
+          <p>Пешие маршруты, кристально чистые горные озера и живописные перевалы.</p>
+        </div>
+        <button class="btn-secondary" data-place="Горный Алтай">Выбрать направление</button>
+      </article>
+
+      <article class="card">
+        <div>
+          <svg viewBox="0 0 400 220" xmlns="http://w3.org" role="img" aria-label="Озеро Байкал">
+            <rect width="400" height="220" fill="#e0f2fe"/>
+            <polygon points="0,145 95,85 190,145" fill="#64748b"/>
+            <polygon points="150,145 275,75 400,145" fill="#475569"/>
+            <rect y="140" width="400" height="80" fill="#0284c7"/>
+            <line x1="40" y1="165" x2="140" y2="165" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+            <line x1="210" y1="185" x2="330" y2="185" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <h3>Озеро Байкал</h3>
+          <p>Путешествие к самому глубокому озеру планеты и острову Ольхон.</p>
+        </div>
+        <button class="btn-secondary" data-place="Озеро Байкал">Выбрать направление</button>
+      </article>
+
+      <article class="card">
+        <div>
+          <svg viewBox="0 0 400 220" xmlns="http://w3.org" role="img" aria-label="Карелия">
+            <rect width="400" height="220" fill="#dbeafe"/>
+            <rect y="155" width="400" height="65" fill="#0369a1"/>
+            <polygon points="65,165 95,70 125,165" fill="#166534"/>
+            <polygon points="135,165 175,55 215,165" fill="#15803d"/>
+            <polygon points="245,165 280,75 315,165" fill="#166534"/>
+          </svg>
+          <h3>Карелия</h3>
+          <p>Северная природа, мраморный каньон Рускеала и прогулки по Ладоге.</p>
+        </div>
+        <button class="btn-secondary" data-place="Карелия">Выбрать направление</button>
+      </article>
+    </section>
+
+    <section id="about" class="about">
+      <h2 class="section-title">О проекте</h2>
+      <p>Весь HTML-код, CSS-стили, векторные иллюстрации и JavaScript-обработчики событий объединены в один файл <strong>index.html</strong>. Его можно сразу загрузить в корень репозитория GitHub.</p>
+    </section>
+  </main>
+
+  <footer id="contacts" class="footer">
+    <p>© 2026 TravelDemo • Учебный проект для GitHub Pages</p>
+  </footer>
+
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modal-title">Заявка принята</h3>
+      <p id="modal-text">Мы свяжемся с вами для уточнения деталей маршрута.</p>
+      <button id="modal-close" class="btn">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    const backdrop = document.getElementById('modal-backdrop');
+    const modalTitle = document.getElementById('modal-title');
+    const modalText = document.getElementById('modal-text');
+    const closeBtn = document.getElementById('modal-close');
+
+    function openModal(title, text) {
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      backdrop.classList.add('active');
+    }
+
+    document.getElementById('cta-btn').addEventListener('click', () => {
+      openModal('Подбор тура', 'Заявка на индивидуальный подбор маршрута отправлена!');
+    });
+
+    document.querySelectorAll('.btn-secondary').forEach((button) => {
+      button.addEventListener('click', () => {
+        const place = button.getAttribute('data-place');
+        openModal('Направление выбрано', `Вы выбрали маршрут: ${place}. Отличный выбор!`);
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      backdrop.classList.remove('active');
+    });
+
+    backdrop.addEventListener('click', (event) => {
+      if (event.target === backdrop) {
+        backdrop.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
